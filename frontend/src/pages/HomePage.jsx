@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import React from "react";
+import Cloud from "/CloudSet.png";
 import { MoveRight } from "lucide-react"; // Added the icon import
 
 const HomePage = () => {
@@ -31,7 +32,8 @@ const HomePage = () => {
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-black">
+    <div>
+    <section className=" sticky top-0 z-10  h-screen w-full overflow-hidden bg-black">
       {/* Video Background */}
       <div className="absolute inset-0 h-full w-full">
         <iframe
@@ -93,6 +95,17 @@ const HomePage = () => {
         
       </div>
     </section>
+    
+     <section className="cloud relative z-20  min-h-screen">
+  
+   <div>
+    <img src={Cloud} alt="cloudimage" />
+   </div>
+   
+
+
+  </section>
+    </div>
   );
 };
 
