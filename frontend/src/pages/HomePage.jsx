@@ -2,8 +2,16 @@
 
 import { useState, useRef, useEffect } from "react";
 import React from "react";
-import Cloud from "/CloudSet.png";
+import Subtract from "/help/Subtract.png";
 import { MoveRight } from "lucide-react"; // Added the icon import
+import LogoScroller from "../components/LogoScroller";
+import loved from "/logos/Loved.png";
+import ExperienceCard from "../components/ExperienceCard";
+
+import bgd from "/help/Testimonial-bg.png"
+
+
+
 
 const HomePage = () => {
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -72,12 +80,12 @@ const HomePage = () => {
         {/* Main Heading */}
         <div className="text-center">
           <h1 className="max-w-4xl text-center text-4xl font-bold text-white sm:text-5xl md:text-6xl lg:text-7xl leading-tight">
-            Retreats that Renew, <br /> Teams that Thrive <br />
+           <span></span> Retreats that Renew, <br /> Teams that Thrive <br />
           </h1>
-          <h3 className="text-white">
+          <h2 className="text-white text-xl">
             Immersive wellness, inspiring corporate offsites, community journeys,{" "}
             <br /> and MICE experiences—crafted by Retreats by Traveon.
-          </h3>
+          </h2>
         </div>
         <div
           className=" flex justify-between w-[212px] h-[44px] rounded-full px-[20px] py-[10px] 
@@ -96,15 +104,33 @@ const HomePage = () => {
       </div>
     </section>
     
-     <section className="cloud relative z-20  min-h-screen">
+<section className="relative z-20 min-h-screen ">
+  <img 
+    src={Subtract}
+    alt=""
+    className="object-cover -z-10  "
+  />
+  <div className="bg-white bg-opacity-100 h-[250px] border-w-white mt-[-1px]">
+    <img className="mx-auto" src={loved} alt="" />
+    <LogoScroller></LogoScroller>
+
+</div>
+<div className="experience bg-white  min-w-full h-[910px] text-center">
+  <div><span className="font-lato font-bold text-[40px] leading-[48px] tracking-[-0.03em] text-center">Experience the </span> <span className="bg-gradient-to-r from-[#00C5C5] to-[#009F26] bg-clip-text text-transparent text-[40px] font-bold text-center font-cormorant font-semibold italic text-[48px] leading-[48px] tracking-[-0.04em] text-center capitalize">Transformation</span></div>
+  <h3 className=" my-4 text-[rgba(109,116,114,1)]">Whether seeking personal renewal, team growth, cultural connection, or business <br />excellence, we create experiences that leave lasting impact.</h3>
+ <ExperienceCard></ExperienceCard>
+
+</div> 
+<div className="relative top-[-83px]  h-[1200px] bg-white opacity-100">
+  <img className="absolute bottom-0 " src={bgd} alt="" />
+
+</div>
+
+
+ 
+ 
   
-   <div>
-    <img src={Cloud} alt="cloudimage" />
-   </div>
-   
-
-
-  </section>
+</section>
     </div>
   );
 };

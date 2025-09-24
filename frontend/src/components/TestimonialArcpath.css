@@ -1,0 +1,94 @@
+/* Container for the flower animation */
+.flower-animation-container {
+  position: relative;
+  width: 100%;
+  height: 500px; /* Increased height for a wider arc and more tilt space */
+  overflow: hidden;
+  background-color: #f0f8ff; /* A softer background */
+  display: flex; /* Helps ensure content is centered if needed */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Styles for the individual testimonial cards */
+.testimonial-card-flower {
+  position: absolute;
+  bottom: 50px; /* Start slightly higher */
+  left: 0;
+  
+  /* Initial state: off-screen, small, tilted */
+  transform: translateX(-150%) translateY(0) rotateZ(-30deg) scale(0.6);
+  opacity: 0;
+  
+  /* Apply the animation */
+  animation: flowerArc 15s ease-in-out infinite; /* Added ease-in-out for smoother flow */
+  
+  /* Card visual styling */
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  width: 280px; /* Slightly larger card */
+  padding: 20px;
+  border-radius: 25px; /* More rounded for a softer look */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  font-family: 'Georgia', serif; /* A more elegant font */
+  color: #333;
+}
+
+.testimonial-card-flower img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #66b2ff; /* Blue border for profile pic */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.testimonial-card-flower p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.testimonial-text-flower {
+  font-size: 1rem;
+  font-style: italic;
+  color: #444;
+}
+
+.testimonial-card-flower strong {
+  color: #1a73e8; /* Highlight name */
+}
+
+/* --- The Flower Arc Keyframe Animation --- */
+@keyframes flowerArc {
+  /* Start: Off-screen left, small, tilted left, low opacity */
+  0% {
+    transform: translateX(-150%) translateY(0) rotateZ(-30deg) scale(0.6);
+    opacity: 0;
+  }
+  
+  /* Entering phase: Moving in, growing, tilting slightly */
+  10% {
+    transform: translateX(-50%) translateY(-50px) rotateZ(-15deg) scale(0.8);
+    opacity: 0.7;
+  }
+
+  /* Peak of the arc / Center: Fully visible, largest, upright or slightly tilted, highest on Y axis */
+  50% {
+    transform: translateX(calc(50vw - 140px)) translateY(-280px) rotateZ(0deg) scale(1.1); /* 140px is half card width */
+    opacity: 1;
+    z-index: 10; /* Bring to front when centered */
+  }
+
+  /* Exiting phase: Moving away, shrinking, tilting right */
+  90% {
+    transform: translateX(100vw - 50%) translateY(-50px) rotateZ(15deg) scale(0.8);
+    opacity: 0.7;
+  }
+
+  /* End: Off-screen right, small, tilted right, low opacity */
+  100% {
+    transform: translateX(100vw + 50%) translateY(0) rotateZ(30deg) scale(0.6);
+    opacity: 0;
+  }
+}

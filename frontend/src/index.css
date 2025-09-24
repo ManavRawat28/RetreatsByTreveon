@@ -1,3 +1,17 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
 
 
+@keyframes scroll {
+  from {
+    transform: translateX(1);
+  }
+  to {
+    transform: translateX(-90%);
+  }
+}
+
+.animate-scroll {
+  /* Changed duration from 40s to 25s for more speed */
+  animation: scroll 5s linear infinite;
+}
